@@ -58,7 +58,10 @@ Descactivar el ambiente virrtual
 ```
 deactivate
 ```
-
+Creación del requirements.py dentro de django_mysql
+```
+pip freeze > requirements.txt
+```
 ## al escribir 
 ```
 ls 
@@ -69,4 +72,19 @@ ls
 ```
 python manage.py runserver
 ```
-
+Aplicación React
+```
+npm create vite@latest
+```
+antrar al proyecto 
+```
+cd joinjob_react
+```
+instalar dependencias 
+```
+npm i
+```
+correr la aplicacion 
+```
+npm run dev
+```
