@@ -42,6 +42,14 @@ Siguiente comando
 ```
 pip install django
 ```
+también 
+```
+pip install mysqlclient
+```
+Además 
+```
+pip install cryptography
+```
 Verificar instalción 
 ```
 python -m django --version
@@ -57,6 +65,14 @@ python -m django startproject django_mysql
 Descactivar el ambiente virrtual 
 ```
 deactivate
+```
+restframework 
+```
+pip install djangorestframework
+```
+otra libreria 
+```
+pip install django-cors-headers
 ```
 Creación del requirements.py dentro de django_mysql
 ```
@@ -87,4 +103,15 @@ npm i
 correr la aplicacion 
 ```
 npm run dev
+```
+// https://vitejs.dev/config/
+```
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    watch:{
+      usePolling: true,
+    },
+  },
+})
 ```
