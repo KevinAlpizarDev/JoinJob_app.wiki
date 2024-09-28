@@ -115,3 +115,120 @@ export default defineConfig({
   },
 })
 ```
+
+
+
+
+
+
+Actualizar dependencias 
+
+Para node 
+
+```
+nvm -v
+```
+```
+nvm install node
+```
+```
+nvm list
+```
+```
+nvm use 22.9.0
+```
+```
+ node -v  
+```
+```
+ node -v  
+```
+```
+```
+npm -v 
+```
+
+Para python 
+
+```
+pyenv versions 
+```
+```
+pyenv update
+```
+
+```
+pyenv install 3.12.6
+```
+```
+python3 --versions 
+```
+eliminar env file 
+
+ctrl + shift + p 
+
+select interpreter
+
+python 3.12.6
+
+
+```
+python3 --versions 
+```
+
+si no sale si sale 
+```
+pyenv install 3.12.6
+```
+
+si aparece pero no está seleccionada 
+```
+pyenv global 3.12.6
+```
+```
+pyenv versions
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
