@@ -116,119 +116,117 @@ export default defineConfig({
 })
 ```
 
+# Redux
 
 
+### 1. Crea un Slice de Redux para el Tema
+Primero, crea un archivo llamado themeSlice.js en tu carpeta de Redux. Este slice manejará el estado del tema:
+```
+// src/redux/themeSlice.js
+import { createSlice } from "@reduxjs/toolkit";
 
+const themeSlice = createSlice({
+  name: "theme",
+  initialState: {
+    theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", // Estado inicial basado en la preferencia del sistema
+  },
+  reducers: {
+    toggleTheme(state) {
+      state.theme = state.theme === "light" ? "dark" : "light"; // Cambia el tema
+    },
+  },
+});
 
-
-Actualizar dependencias 
-
-Para node 
-
-```
-nvm -v
-```
-```
-nvm install node
-```
-```
-nvm list
-```
-```
-nvm use 22.9.0
-```
-```
- node -v  
-```
-```
- node -v  
-```
-```
-```
-npm -v 
+// Exporta las acciones y el reducer
+export const { toggleTheme } = themeSlice.actions;
+export default themeSlice.reducer;
 ```
 
-Para python 
-
+### 2. Configura la Tienda de Redux
+Asegúrate de que tu tienda Redux incluya este nuevo slice. Si no tienes una tienda ya configurada, crea un archivo llamado store.js:
 ```
-pyenv versions 
+// src/redux/store.js
+import { configureStore } from "@reduxjs/toolkit";
+import themeReducer from "./themeSlice"; // Importa el slice de tema
+
+const store = configureStore({
+  reducer: {
+    theme: themeReducer, // Añade el reducer del tema
+  },
+});
+
+export default store;
 ```
+### 3. Envuelve tu Aplicación con el Proveedor de Redux
+Asegúrate de envolver tu aplicación con el proveedor de Redux en el archivo principal (generalmente index.js o App.js):
 ```
-pyenv update
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { Provider } from "react-redux";
+import store from "./redux/store"; // Importa la tienda
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <Provider store={store}>
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  </Provider>
+);
 ```
-
+### 4. Actualiza el Componente ThemeToggle
+Ahora puedes actualizar tu componente ThemeToggle para usar Redux en lugar del estado local. Aquí tienes el código actualizado:
 ```
-pyenv install 3.12.6
+// src/components/ThemeToggle.js
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleTheme } from "../redux/themeSlice"; // Importa la acción
+
+function ThemeToggle() {
+  const dispatch = useDispatch();
+  const theme = useSelector((state) => state.theme.theme); // Obtiene el tema del estado de Redux
+
+  // Effect para aplicar el tema al documento
+  useEffect(() => {
+    const htmlElement = document.documentElement;
+    htmlElement.classList.toggle("dark", theme === "dark");
+
+    const handleMediaChange = (event) => {
+      dispatch(toggleTheme(event.matches ? "dark" : "light")); // Cambia el tema basado en la preferencia del sistema
+    };
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaChange);
+    };
+  }, [dispatch, theme]);
+
+  // Manejar el cambio del tema
+  const handleThemeChange = () => {
+    dispatch(toggleTheme()); // Dispatchea la acción para cambiar el tema
+  };
+
+  return (
+    <label className="inline-flex items-center cursor-pointer">
+      <input
+        type="checkbox"
+        className="sr-only"
+        checked={theme === "dark"}
+        onChange={handleThemeChange}
+      />
+      <div className="relative w-14 h-7 bg-gray-200 rounded-full transition-colors duration-300 ease-in-out dark:bg-gray-700">
+        <div
+          className={`absolute top-0.5 left-0 transition-transform duration-300 ease-in-out h-6 w-6 bg-white rounded-full shadow-md ${
+            theme === "dark" ? "translate-x-7" : ""
+          }`}
+        ></div>
+      </div>
+    </label>
+  );
+}
+
+export default ThemeToggle;
 ```
-```
-python3 --versions 
-```
-eliminar env file 
-
-ctrl + shift + p 
-
-select interpreter
-
-python 3.12.6
-
-
-```
-python3 --versions 
-```
-
-si no sale si sale 
-```
-pyenv install 3.12.6
-```
-
-si aparece pero no está seleccionada 
-```
-pyenv global 3.12.6
-```
-```
-pyenv versions
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
