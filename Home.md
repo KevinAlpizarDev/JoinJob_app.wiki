@@ -387,7 +387,8 @@ return (
 
 ```
 
-
+``Estructura:`` El componente LandingPage incluye un NavBar, un FooterPage, y un contenido principal donde se muestra el encabezado y la descripción, ambos traducidos.
+``Traducción de Textos:`` Los textos del encabezado y la descripción se obtienen utilizando t() con las claves correspondientes del archivo de traducción.
 
 
 
