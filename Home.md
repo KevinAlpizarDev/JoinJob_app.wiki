@@ -230,3 +230,41 @@ function ThemeToggle() {
 export default ThemeToggle;
 ```
 
+```Componente NavBar```
+
+La barra de navegación incluye el ThemeToggle y LanguageToggle. Además, maneja un menú desplegable en dispositivos móviles.
+
+
+```
+export default function NavBar({ isLoggedIn, onLogout }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+
+  return (
+    <nav className="w-full bg-amarillo-mostaza dark:bg-secundary-dark ...">
+      {/* Contenido de NavBar */}
+      {isOpen && (
+        <div className="md:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            <NavLink to="/about" mobile>
+              {t("publicAccess.navbar.aboutUs")}
+            </NavLink>
+          </div>
+          <div className="pt-4 pl-6 pb-3 border-t">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
+```
+
+
+
+
+
+
