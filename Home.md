@@ -264,6 +264,131 @@ export default function NavBar({ isLoggedIn, onLogout }) {
 ```
 
 
+### 1. Gestión de Idiomas con Redux
+``Creación del Slice:``
+
+```
+const languageSlice = createSlice({
+  name: "language",
+  initialState: {
+    lang: localStorage.getItem("language") || "es", // Carga el idioma desde localStorage o usa 'es' por defecto
+  },
+  reducers: {
+    setLanguage: (state, action) => {
+      state.lang = action.payload; // Cambia el idioma
+      localStorage.setItem("language", action.payload); // Guarda en localStorage
+    },
+  },
+});
+```
+
+``createSlice:`` Crea un slice de Redux llamado ``language``, con un estado inicial que carga el idioma desde ``localStorage`` o usa español ``("es")`` como valor por defecto.
+``reducers:`` Define un reducer ``setLanguage`` que actualiza el estado ``lang`` con el nuevo idioma y lo guarda en ``localStorage``.
+
+``Exportación de Acciones y Reducer:``
+
+```
+export const { setLanguage } = languageSlice.actions;
+export default languageSlice.reducer;
+
+```
+Exporta la acción ``setLanguage`` y el reducer para que se puedan usar en otras partes de la aplicación.
+
+``Configuración de la Tienda Redux:``
+```
+import { configureStore } from "@reduxjs/toolkit";
+import themeReducer from "./themeSlice";
+import languageReducer from "./LanguageSlice"; // Importa el reducer de idioma
+
+export const store = configureStore({
+  reducer: {
+    theme: themeReducer,
+    language: languageReducer, // Agrega el reducer de idioma
+  },
+});
+```
+
+
+Se configura la tienda de Redux para incluir el reducer de ``language`` junto con otros reducers (como ``theme``).
+
+``Estructura del Archivo de Traducción``
+
+El JSON que define las traducciones para la aplicación está estructurado en tres secciones: ``publicAccess``, ``userAccess``, y ``adminAccess``. Cada sección contiene claves y valores que representan los textos en inglés y español:
+
+```
+"publicAccess": {
+  "navbar": {
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "logout": "Logout"
+  },
+  // ...
+}
+```
+
+``Componente LandingPage``
+``Importaciones:``
+```
+import React from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import NavBar from "../components/main/NavBar";
+import FooterPage from "../components/FooterPage";
+```
+
+Importa las librerías necesarias y los componentes utilizados en la página.
+
+
+
+
+Uso de ``useTranslation:``
+
+```
+const { t, i18n } = useTranslation("global");
+```
+``useTranslation`` se usa para acceder a la función de traducción ``t``, que se utiliza para obtener los textos traducidos según el idioma seleccionado.
+
+
+``Estructura del Componente:``
+
+```
+return (
+  <>
+    <NavBar />
+    <main className="flex-1 bg-primary-light dark:bg-primary-dark">
+      <section className="w-full  bg-light-main dark:bg-second-dark-main h-screen py-12 md:py-24 lg:py-22 xl:py-30">
+        <div className="container   px-3 md:px-2">
+          <div className="flex flex-col space-y-4 text-center">
+            <div className="space-y-2">
+              <h1 className="text-3xl font-poppins text-tertiary-dark dark:text-primary-light tracking-tight sm:text-4xl md:text-5xl text-center mb-8 font-black">
+                {t("publicAccess.landingPage.header")}
+              </h1>
+              <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl dark:text-tertiary-light">
+                {t("publicAccess.landingPage.description")}
+              </p>
+            </div>
+            <div className="space-x-4 Py-8">
+              <Link to="/account">
+                <button
+                  type="button"
+                  className="bg-secundary-light hover:bg-tertiary-light dark:bg-tertiary-dark hover:bg-[#050708]/90 focus:ring-4 focus:outline-none focus:ring-[#050708]/50 font-medium rounded-extra-rounded text-sm px-5 py-2.5 text-center transition-all duration-200 dark:text-secundary-light"
+                >
+                  {t("publicAccess.landingPage.continue")}
+                </button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <FooterPage />
+  </>
+);
+
+```
+
+
+
 
 
 
