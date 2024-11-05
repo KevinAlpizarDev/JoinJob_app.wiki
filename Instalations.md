@@ -12,6 +12,79 @@ npm create vite@latest frontend
 npm install
 ```
 
+#  Redux Toolkit
+
+``Instalar Redux Toolkit y React-Redux:`` Abre la terminal en la carpeta de tu proyecto React y ejecuta el siguiente comando para instalar Redux Toolkit y la biblioteca react-redux:
+
+
+```
+npm install @reduxjs/toolkit react-redux
+```
+``Configurar el Almacenamiento (Store):``
+```
+import { configureStore } from '@reduxjs/toolkit';
+import rootReducer from './rootReducer'; // Asegúrate de crear el rootReducer según tu estructura
+
+const store = configureStore({
+  reducer: rootReducer,
+});
+
+export default store;
+```
+En la misma carpeta store, crea un archivo llamado rootReducer.js y combina tus slices de Redux (es decir, tus reducers) en este archivo:
+
+```
+import { combineReducers } from 'redux';
+import exampleReducer from '../features/exampleSlice'; // Importa tus slices
+
+const rootReducer = combineReducers({
+  example: exampleReducer, // Agrega tus slices aquí
+});
+
+export default rootReducer;
+
+```
+En la carpeta features, crea un archivo llamado exampleSlice.js y agrega el siguiente código para definir un slice básic
+
+```
+import { createSlice } from '@reduxjs/toolkit';
+
+const exampleSlice = createSlice({
+  name: 'example',
+  initialState: {
+    value: 0,
+  },
+  reducers: {
+    increment: (state) => {
+      state.value += 1;
+    },
+    decrement: (state) => {
+      state.value -= 1;
+    },
+  },
+});
+
+export const { increment, decrement } = exampleSlice.actions;
+export default exampleSlice.reducer;
+```
+
+Abre el archivo src/index.js y envuelve tu aplicación en el Provider de react-redux para que el store esté disponible en toda la aplicación:
+
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+import { Provider } from 'react-redux';
+import store from './store/store'; // Asegúrate de que la ruta sea correcta
+import App from './App';
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);
+```
+
 # Tailwind css
 
 ``Instala Tailwind`` CSS y sus dependencias con el siguiente comando:
