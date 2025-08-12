@@ -390,7 +390,7 @@ COPY . .
 EXPOSE 8000
 ```
 
-``C:\Users\kevin\Desktop\JoinJob_app\djangoApp\Dockerfile`````
+``C:\Users\kevin\Desktop\JoinJob_app\djangoApp\Dockerfile``
 
 ```
 DATABASES = {
