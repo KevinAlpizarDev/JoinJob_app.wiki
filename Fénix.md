@@ -371,7 +371,7 @@ fi
 
 
 
-``C:\Users\kevin\Desktop\JoinJob_app\djangoApp\Dockerfile`````
+``C:\Users\kevin\Desktop\JoinJob_app\djangoApp\Dockerfile``
 
 
 ```
