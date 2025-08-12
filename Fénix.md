@@ -129,7 +129,7 @@ Crear superusuario
 ## Configuracion de archivos Docker 
 ``C:\Users\kevin\Desktop\JoinJob_app\docker-compose.yml``
 
-````
+```
 services:
   django:
     image: django_app
