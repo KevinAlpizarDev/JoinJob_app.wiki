@@ -15,6 +15,27 @@ Reiniciar
 
 
 # Clonar repositorio
+```
+https://github.com/KevinAlpizarDev/JoinJob_app.git
+
+```
+
+```
+cd JoinJob_app
+
+
+```
+
+
+# Hacer un cambio en el readme 
+
+luego hacer commit 
+```
+git status
+git add .
+git commit -m ""
+git push 
+```
 
 
 # No tengo permiso para hacer push 
