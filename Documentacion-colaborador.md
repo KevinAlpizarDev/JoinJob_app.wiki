@@ -71,7 +71,7 @@ Hi KevinAlpizarDev! You've successfully authenticated, but GitHub does not provi
 ```
 
 # Cambiar de HTTPS a SSH
-git remote set-url origin git@github.com:kalpizard1998/merge.git
+git remote set-url nuevo-nombre https://github.com/KevinAlpizarDev/JoinJob_app.git
 
 # Hacer push
 git push -u origin main
