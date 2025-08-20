@@ -1,5 +1,3 @@
-# Instalar docker 
-
 
 # Instalacion wsl
 En powershell
@@ -7,6 +5,8 @@ En powershell
 wsl --install --distribution Ubuntu-24.04
 
 ```
+
+# Instalar docker 
 
 
 [Descargar Docker](https://www.docker.com/products/docker-desktop/)
