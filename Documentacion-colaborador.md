@@ -16,7 +16,7 @@ Reiniciar
 
 # Clonar repositorio
 ```
-https://github.com/KevinAlpizarDev/JoinJob_app.git
+git clone https://github.com/KevinAlpizarDev/JoinJob_app.git
 
 ```
 
@@ -28,6 +28,7 @@ cd JoinJob_app
 
 
 # Hacer un cambio en el readme 
+
 
 luego hacer commit 
 ```
