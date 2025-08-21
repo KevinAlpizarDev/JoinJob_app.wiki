@@ -162,13 +162,45 @@ git pull origin main
 
 
 
+# everigin
 
 
 
 
 
+## Clonar el repositorio:
 
 
+```
+git clone https://github.com/KevinAlpizarDev/JoinJob_app.git
+cd JoinJob_app
+```
+Crear y trabajar en tu rama:
+```
+git checkout -b development
+```
+Hacer cambios y commit:
+```
+# Verificar cambios
+git status
+```
+```
+# Agregar todos los cambios
+git add .
+```
+```
+# Hacer commit
+git commit -m ""
+```
+Subir cambios por primera vez:
+```
+# Si es la primera vez que subes esta rama
+git push --set-upstream origin development
+```
+Luego subir cambios solo con
+```
+ push
+```
 
 
 
