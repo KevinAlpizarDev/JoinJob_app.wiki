@@ -1,4 +1,50 @@
-Ejecutar en WSL 
+
+
+# Instalacion wsl
+En powershell
+```
+wsl --install --distribution Ubuntu-24.04
+
+```
+
+# Instalar docker 
+
+
+[Descargar Docker](https://www.docker.com/products/docker-desktop/)
+
+Reiniciar
+
+
+# Clonar repositorio
+```
+git clone https://github.com/KevinAlpizarDev/JoinJob_app.git
+
+```
+
+```
+cd JoinJob_app
+
+
+```
+
+
+# Hacer un cambio en el readme 
+
+
+luego hacer commit 
+```
+git status
+git add .
+git commit -m ""
+git push 
+```
+
+
+
+
+
+
+# Ejecutar en WSL 
 ```
 ssh-keygen -t ed25519 -C "kquesada988@gmail.com"
 
